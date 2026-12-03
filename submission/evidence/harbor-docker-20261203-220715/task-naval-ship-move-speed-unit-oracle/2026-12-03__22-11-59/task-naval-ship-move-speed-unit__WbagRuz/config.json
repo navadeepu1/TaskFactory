@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-naval-ship-move-speed-unit"
+    },
+    "trial_name": "task-naval-ship-move-speed-unit__WbagRuz",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-naval-ship-move-speed-unit-oracle\\2026-12-03__22-11-59",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a102a84b-d98d-497c-8a25-dd458e4ca74b"
+}

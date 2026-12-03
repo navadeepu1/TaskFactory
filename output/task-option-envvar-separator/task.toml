@@ -1,0 +1,23 @@
+schema_version = "1.4"
+source = "https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[task]
+name = "coding-task-factory/option-envvar-separator"
+version = "1.0.0"
+description = "Add `envvar_separator` so a Click option can split a multi-value environment variable on a literal delimiter."
+authors = [{ name = "Hackathon Team" }]
+
+[metadata]
+repository = "pallets/click"
+baseline_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+baseline_release = "8.5.1"
+feature_id = "feat-003"
+difficulty = "medium"
+category = "option_improvement"
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+cpus = 1
+memory_mb = 2048

@@ -1,0 +1,9 @@
+.                                                                        [100%]
+------------ generated xml file: /tmp/click-grading-6baz_c97/0.xml -------------
+1 passed in 0.07s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-6baz_c97/1.xml -------------
+2 passed in 0.28s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-6baz_c97/2.xml -------------
+2 passed in 0.08s

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-naval-ship-new-repeat"
+    },
+    "trial_name": "task-naval-ship-new-repeat__F4p8cCZ",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-naval-ship-new-repeat-nop\\2026-12-03__22-12-37",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "21bf1ee8-dcc6-4800-9adc-525a1b33e7e8"
+}

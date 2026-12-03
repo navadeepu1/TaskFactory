@@ -1,0 +1,4 @@
+[
+  "test_feature.py::test_sort_name_with_case_ties",
+  "test_feature.py::test_sort_reverse"
+]

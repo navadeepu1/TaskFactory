@@ -1,0 +1,81 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,14 @@
+         return self._parameter_source.get(name)
+ 
+ 
++def _show_click_version(ctx: Context, param: Parameter, value: bool) -> None:
++    if value and not ctx.resilient_parsing:
++        from importlib.metadata import version
++
++        echo(f"Click {version('click')}", color=ctx.color)
++        ctx.exit()
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -973,6 +981,8 @@
+                    help page after everything else.
+     :param short_help: the short help to use for this command.  This is
+                        shown on the command listing of the parent command.
++    :param add_version_option: Add an eager option that prints the installed
++        Click version. Defaults to disabled.
+     :param add_help_option: by default each command registers a ``--help``
+                             option.  This can be disabled by this parameter.
+     :param no_args_is_help: this controls what happens if no arguments are
+@@ -1047,6 +1057,8 @@
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        *,
++        add_version_option: bool = False,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1073,6 +1085,8 @@
+         self.short_help = short_help
+         self.add_help_option = add_help_option
+         self._help_option = None
++        self.add_version_option = add_version_option
++        self._version_option: Option | None = None
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
+@@ -1106,6 +1120,10 @@
+ 
+         if help_option is not None:
+             params = [*params, help_option]
++
++        version_option = self._get_click_version_option(params)
++        if version_option is not None:
++            params = [*params, version_option]
+ 
+         if __debug__:
+             import warnings
+@@ -1174,6 +1192,25 @@
+             rv.extend(param.get_usage_pieces(ctx))
+ 
+         return rv
++
++    def _get_click_version_option(self, params: list[Parameter]) -> Option | None:
++        if not self.add_version_option or any(
++            "--version" in param.opts or "--version" in param.secondary_opts
++            for param in params
++        ):
++            return None
++
++        if self._version_option is None:
++            self._version_option = Option(
++                ["--version", "_click_default_version"],
++                is_flag=True,
++                is_eager=True,
++                expose_value=False,
++                help=_("Show the Click version and exit."),
++                callback=_show_click_version,
++            )
++
++        return self._version_option
+ 
+     def get_help_option_names(self, ctx: Context) -> list[str]:
+         """Returns the names for the help option.

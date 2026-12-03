@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <title>Task Factory — Click</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="overview">
+        <span class="brand-mark">TF</span>
+        <span><strong>Task Factory</strong><small>CLICK WORKBENCH</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">◈</span>Overview</button>
+        <button class="nav-link" data-page="features"><span class="nav-icon">▦</span>Feature catalog<span class="nav-count" id="nav-feature-count">—</span></button>
+        <button class="nav-link" data-page="run"><span class="nav-icon">▶</span>Build tasks</button>
+        <button class="nav-link" data-page="validate"><span class="nav-icon">✓</span>Validate packages</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">◷</span>Run history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="status-dot"></span><span><strong>Local workspace</strong><small>127.0.0.1 · Private</small></span></div>
+        <div class="side-foot">Coding Task Factory <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="page-title">Overview</strong></div>
+        <div class="top-actions">
+          <span class="repo-badge"><span class="repo-dot"></span> pallets / click</span>
+          <button class="icon-button" id="refresh-button" title="Refresh workspace data" aria-label="Refresh">↻</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="toast" id="toast" role="status"></div>
+        <section class="page active" id="page-overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span>LOCAL TASK WORKBENCH</div>
+              <h1>Build better<br><span>coding tasks.</span></h1>
+              <p>Explore feature ideas, generate self-contained task packages, and verify every result against the Click baseline.</p>
+              <button class="button button-primary" data-goto="run">Start a build <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-core"><span>&lt;/&gt;</span></div>
+              <div class="art-chip chip-one">AST</div><div class="art-chip chip-two">TEST</div><div class="art-chip chip-three">TASK</div>
+              <div class="art-spark spark-one"></div><div class="art-spark spark-two"></div>
+            </div>
+            <div class="hero-footer"><span>PINNED BASELINE</span><code>Click 8.5.1</code><span class="footer-divider"></span><span>DETERMINISTIC GENERATION</span><span class="hero-check">✓</span></div>
+          </div>
+
+          <div class="section-heading">
+            <div><div class="eyebrow">WORKSPACE SNAPSHOT</div><h2>Factory at a glance</h2></div>
+            <span class="updated-label" id="updated-label">Loading workspace…</span>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>FEATURE BLUEPRINTS</span><span class="metric-icon purple">▦</span></div><strong id="metric-features">—</strong><small>Across every catalog status</small></article>
+            <article class="metric-card"><div class="metric-top"><span>READY TO GENERATE</span><span class="metric-icon green">✓</span></div><strong id="metric-ready">—</strong><small>Validated feature specifications</small></article>
+            <article class="metric-card"><div class="metric-top"><span>TASK PACKAGES</span><span class="metric-icon blue">▣</span></div><strong id="metric-packages">—</strong><small>Available to inspect or validate</small></article>
+            <article class="metric-card"><div class="metric-top"><span>SUCCESSFUL RESULTS</span><span class="metric-icon amber">✳</span></div><strong id="metric-passes">—</strong><small>Passing validation and trial results</small></article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><div class="eyebrow">QUICK ACCESS</div><h3>Factory workflows</h3></div><span class="panel-kicker">4 MODES</span></div>
+              <div class="workflow-list">
+                <button class="workflow-row" data-goto="features"><span class="workflow-icon purple">▦</span><span class="workflow-text"><strong>Browse feature catalog</strong><small>Ready, candidate, and in-progress ideas</small></span><span class="workflow-arrow">↗</span></button>
+                <button class="workflow-row" data-goto="run"><span class="workflow-icon blue">⚙</span><span class="workflow-text"><strong>Generate and discover</strong><small>Curated, discovered, or submission tasks</small></span><span class="workflow-arrow">↗</span></button>
+                <button class="workflow-row" data-goto="validate"><span class="workflow-icon green">✓</span><span class="workflow-text"><strong>Check task packages</strong><small>Baseline, regression, and solution checks</small></span><span class="workflow-arrow">↗</span></button>
+                <button class="workflow-row" data-goto="history"><span class="workflow-icon amber">◷</span><span class="workflow-text"><strong>Review run history</strong><small>Reports and outcomes from this workspace</small></span><span class="workflow-arrow">↗</span></button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><div class="eyebrow">LATEST ACTIVITY</div><h3>Recent results</h3></div><button class="text-button" data-goto="history">View all <span>→</span></button></div>
+              <div id="recent-reports" class="recent-list"><div class="empty-state compact">Loading reports…</div></div>
+            </section>
+          </div>
+          <footer class="content-foot"><span>Built for local, repeatable task generation.</span><span>Python 3.10+ <i>·</i> Harbor 0.25.x optional</span></footer>
+        </section>
+
+        <section class="page" id="page-features">
+          <div class="page-intro"><div><div class="eyebrow">SPECIFICATION LIBRARY</div><h1>Feature catalog</h1><p>Inspect every idea and its acceptance criteria. Ready features can be sent straight to a build.</p></div><button class="button button-primary" data-goto="run">Build tasks <span>↗</span></button></div>
+          <div class="catalog-toolbar">
+            <label class="search-box"><span>⌕</span><input id="feature-search" type="search" placeholder="Search features, symbols, requirements…"></label>
+            <div class="filter-pills" id="status-filters">
+              <button class="filter-pill selected" data-status="all">All <span id="count-all">0</span></button>
+              <button class="filter-pill" data-status="ready">Ready <span id="count-ready">0</span></button>
+              <button class="filter-pill" data-status="candidate">Candidate <span id="count-candidate">0</span></button>
+            </div>
+          </div>
+          <div class="catalog-layout">
+            <div class="feature-list" id="feature-list"></div>
+            <aside class="feature-detail panel" id="feature-detail"><div class="empty-state"><span class="empty-symbol">⌁</span><strong>Select a feature</strong><span>Its scope and acceptance checks will appear here.</span></div></aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-run">
+          <div class="page-intro"><div><div class="eyebrow">GENERATION PIPELINE</div><h1>Build task packages</h1><p>Choose a workflow, select the source revision, and watch generation and checks run live.</p></div><span class="safe-chip"><span class="status-dot"></span>Runs locally</span></div>
+          <div class="build-layout">
+            <div class="build-main">
+              <section class="panel build-section">
+                <div class="panel-heading"><div><div class="eyebrow">01 / WORKFLOW</div><h3>Choose what to build</h3></div></div>
+                <div class="mode-grid">
+                  <label class="mode-card selected"><input type="radio" name="mode" value="curated" checked><span class="mode-mark">◈</span><strong>Curated features</strong><small>Pick ready blueprints from the catalog.</small></label>
+                  <label class="mode-card"><input type="radio" name="mode" value="all"><span class="mode-mark">▦</span><strong>All ready features</strong><small>Generate the implemented catalog set.</small></label>
+                  <label class="mode-card"><input type="radio" name="mode" value="discover"><span class="mode-mark">⌕</span><strong>Discover tasks</strong><small>Draft tasks from eligible Click examples.</small></label>
+                  <label class="mode-card"><input type="radio" name="mode" value="submission"><span class="mode-mark">✦</span><strong>Submission set</strong><small>Build five varied, container-ready tasks.</small></label>
+                  <label class="mode-card"><input type="radio" name="mode" value="analysis"><span class="mode-mark">⌁</span><strong>Analyze baseline</strong><small>Inspect source symbols without generating tasks.</small></label>
+                  <label class="mode-card"><input type="radio" name="mode" value="replay"><span class="mode-mark">⟳</span><strong>Replay local demo</strong><small>Generate examples and run Harbor Oracle/Nop trials.</small></label>
+                </div>
+                <div class="field-row mode-dependent" id="feature-select-row">
+                  <label class="field-label">READY FEATURES <span>Choose one or more</span></label>
+                  <div class="select-feature-list" id="run-feature-list"></div>
+                </div>
+                <div class="field-row mode-dependent hidden" id="discovery-limit-row">
+                  <label class="field-label" for="discovery-limit">DISCOVERY LIMIT <span>Maximum auto-drafted tasks</span></label>
+                  <input class="text-input short-input" id="discovery-limit" type="number" min="1" max="20" value="3">
+                </div>
+              </section>
+              <section class="panel build-section">
+                <div class="panel-heading"><div><div class="eyebrow">02 / BASELINE</div><h3>Source and output</h3></div></div>
+                <div class="form-grid">
+                  <label class="field-label">CLICK REVISION<input class="text-input" id="commit" value="cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"></label>
+                  <label class="field-label">REPOSITORY SOURCE<input class="text-input" id="repo-source" value="https://github.com/pallets/click.git"></label>
+                  <label class="field-label">OUTPUT FOLDER<input class="text-input" id="output-folder" value="output/ui-runs"></label>
+                  <label class="field-label">TASK AUTHOR<input class="text-input" id="author" value="Hackathon Team"></label>
+                  <label class="field-label full-width">TASK NAMESPACE<input class="text-input" id="namespace" value="coding-task-factory"></label>
+                </div>
+                <div class="option-row">
+                  <label class="check-option"><input id="zip-output" type="checkbox"><span class="custom-check"></span><span><strong>Export ZIP archives</strong><small>Write one archive for each package.</small></span></label>
+                  <label class="check-option"><input id="upstream-tests" type="checkbox"><span class="custom-check"></span><span><strong>Run upstream suite</strong><small>Also run Click's standard test suite.</small></span></label>
+                </div>
+              </section>
+            </div>
+            <aside class="panel build-summary">
+              <div class="eyebrow">BUILD SUMMARY</div><h3>Ready when you are</h3>
+              <p id="build-summary-text">Choose the ready feature blueprints to include.</p>
+              <div class="summary-divider"></div>
+              <div class="summary-line"><span>Workflow</span><strong id="summary-mode">Curated</strong></div>
+              <div class="summary-line"><span>Selected</span><strong id="summary-selected">0 features</strong></div>
+              <div class="summary-line"><span>Output</span><strong class="summary-path" id="summary-output">output/ui-runs</strong></div>
+              <div class="summary-note"><span>ⓘ</span><span>The first run may clone Click and take a few minutes. The progress panel stays available while it runs.</span></div>
+              <button class="button button-primary button-wide" id="start-build">Start generation <span>→</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-validate">
+          <div class="page-intro"><div><div class="eyebrow">QUALITY GATE</div><h1>Validate packages</h1><p>Run the factory's baseline, regression, and solution checks against generated task packages.</p></div><span class="safe-chip"><span class="status-dot"></span>Trusted packages only</span></div>
+          <div class="validate-layout">
+            <section class="panel validation-panel">
+              <div class="panel-heading"><div><div class="eyebrow">AVAILABLE PACKAGES</div><h3>Select packages to check</h3></div><button class="text-button" id="select-all-packages">Select all</button></div>
+              <div class="package-list" id="package-list"></div>
+              <div class="validation-controls">
+                <label class="field-label">REPOSITORY SOURCE<input class="text-input" id="validate-repo-source" value="https://github.com/pallets/click.git"></label>
+                <label class="field-label">REPORT PATH<input class="text-input" id="report-path" placeholder="output/ui-runs/validation-report.json"></label>
+                <label class="check-option inline-option"><input id="validate-upstream" type="checkbox"><span class="custom-check"></span><span><strong>Include Click upstream suite</strong></span></label>
+                <button class="button button-primary" id="start-validation">Run validation <span>→</span></button>
+              </div>
+            </section>
+            <aside class="panel validation-info">
+              <span class="info-symbol">✓</span><div class="eyebrow">WHAT GETS CHECKED</div><h3>Four gates. One trusted package.</h3>
+              <div class="gate-list">
+                <div class="gate-item"><span>01</span><div><strong>Baseline feature</strong><small>Confirms feature tests detect missing behavior.</small></div></div>
+                <div class="gate-item"><span>02</span><div><strong>Baseline regressions</strong><small>Confirms existing behavior remains intact.</small></div></div>
+                <div class="gate-item"><span>03</span><div><strong>Solution feature</strong><small>Checks the reference patch implements the feature.</small></div></div>
+                <div class="gate-item"><span>04</span><div><strong>Solution regressions</strong><small>Checks the patch preserves existing behavior.</small></div></div>
+              </div>
+              <div class="warning-note"><strong>Run only packages you trust.</strong><span>The verifier runs Python tests on the host.</span></div>
+            </aside>
+          </div>
+          <div class="quality-extra-grid">
+            <section class="panel extra-action">
+              <div class="eyebrow">OPTIONAL / HARBOR 0.25.x</div><h3>Run Oracle and Nop trials</h3>
+              <p>Run both native Harbor agents against the packages selected above. Install the optional Harbor requirements first.</p>
+              <label class="field-label">TRIAL OUTPUT FOLDER<input class="text-input" id="harbor-output" value="demo/ui-harbor-trials"></label>
+              <button class="button button-secondary" id="start-harbor">Run Harbor trials <span>→</span></button>
+            </section>
+            <section class="panel extra-action">
+              <div class="eyebrow">SUBMISSION ROBUSTNESS</div><h3>Run mutation checks</h3>
+              <p>Verify the submission tests reject the known incorrect conversion and sort implementations.</p>
+              <label class="field-label">SUBMISSION TASK FOLDER<input class="text-input" id="mutation-tasks" value="submission/tasks"></label>
+              <label class="field-label">REPORT PATH<input class="text-input" id="mutation-report" placeholder="submission/evidence/ui-mutations.json"></label>
+              <button class="button button-secondary" id="start-mutations">Check mutations <span>→</span></button>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="page-intro"><div><div class="eyebrow">REPORT ARCHIVE</div><h1>Run history</h1><p>Inspect saved validation, mutation, and Harbor trial outcomes from this workspace.</p></div><button class="button button-secondary" id="history-refresh">↻ Refresh reports</button></div>
+          <div class="history-stats" id="history-stats"></div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+
+        <section class="job-drawer hidden" id="job-drawer" aria-live="polite">
+          <div class="job-header"><div class="job-indicator" id="job-indicator">◌</div><div class="job-heading"><strong id="job-title">Working…</strong><small id="job-subtitle">Preparing local process</small></div><button class="icon-button job-minimize" id="job-minimize" title="Minimize">⌄</button></div>
+          <div class="job-progress"><span id="job-progress-bar"></span></div>
+          <div class="job-log" id="job-log"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

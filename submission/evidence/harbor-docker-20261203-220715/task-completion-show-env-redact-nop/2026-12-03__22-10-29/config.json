@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__22-10-29",
+    "jobs_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-completion-show-env-redact-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "N:\\hackathons\\submission\\tasks\\task-completion-show-env-redact"
+        }
+    ]
+}

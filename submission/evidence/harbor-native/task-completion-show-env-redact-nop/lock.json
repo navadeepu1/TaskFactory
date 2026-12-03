@@ -1,0 +1,40 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "task-completion-show-env-redact",
+        "version": "1.0.0",
+        "type": "local",
+        "digest": "sha256:15fd915272d7b9506f5584f74227efb898352c7be2ca5a08fde7f0f43b3f1b6b",
+        "path": "N:\\hackathons\\submission\\tasks\\task-completion-show-env-redact"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "nop",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "import_path": "harbor_native:NativeTrialEnvironment",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore",
+        "extra_docker_compose": [],
+        "kwargs": {
+            "repo_source": "N:\\hackathons\\.cache\\click-history"
+        },
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

@@ -1,0 +1,23 @@
+schema_version = "1.4"
+source = "https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[task]
+name = "coding-task-factory/repo-status-command"
+version = "1.0.0"
+description = "Extend Click’s repo example with read-only output for the active repository home and configuration."
+authors = [{ name = "Hackathon Team" }]
+
+[metadata]
+repository = "pallets/click"
+baseline_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+baseline_release = "8.5.1"
+feature_id = "feat-002"
+difficulty = "medium"
+category = "subcommand"
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+cpus = 1
+memory_mb = 2048

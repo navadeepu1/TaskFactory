@@ -1,0 +1,15 @@
+--- a/examples/naval/naval.py
++++ b/examples/naval/naval.py
+@@ -29,8 +29,11 @@
+ @click.argument("x", type=float)
+ @click.argument("y", type=float)
+ @click.option("--speed", metavar="KN", default=10, help="Speed in knots.")
+-def ship_move(ship, x, y, speed):
++@click.option("--speed-unit", type=click.Choice(["kn", "km/h"]), default="kn", help="Unit supplied to --speed.")
++def ship_move(ship, x, y, speed, speed_unit):
+     """Moves SHIP to the new location X,Y."""
++    if speed_unit == "km/h":
++        speed = f"{speed / 1.852:.2f}"
+     click.echo(f"Moving ship {ship} to {x},{y} with speed {speed}")
+ 
+ 

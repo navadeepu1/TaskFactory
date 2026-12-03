@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-naval-ship-new-repeat-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "N:\\hackathons\\submission\\tasks\\task-naval-ship-new-repeat"
+        }
+    ]
+}

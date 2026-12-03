@@ -1,0 +1,17 @@
+--- a/examples/completion/completion.py
++++ b/examples/completion/completion.py
+@@ -11,8 +11,12 @@
+ 
+ @cli.command()
+ @click.option("--dir", type=click.Path(file_okay=False))
+-def ls(dir):
+-    click.echo("\n".join(os.listdir(dir)))
++@click.option("--sort", type=click.Choice(["name", "reverse"]), help="Sort listed names.")
++def ls(dir, sort):
++    entries = os.listdir(dir)
++    if sort:
++        entries.sort(key=lambda name: (name.casefold(), name), reverse=sort == "reverse")
++    click.echo("\n".join(entries))
+ 
+ 
+ def get_env_vars(ctx, param, incomplete):

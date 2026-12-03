@@ -1,0 +1,4 @@
+[
+  "test_feature.py::test_redacts_an_available_value",
+  "test_feature.py::test_redacts_an_unset_value"
+]

@@ -1,0 +1,49 @@
+.                                                                        [100%]
+------------ generated xml file: /tmp/click-grading-q19uzd6l/0.xml -------------
+1 passed in 0.08s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-q19uzd6l/1.xml -------------
+2 passed in 0.25s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________________ test_sort_name_with_case_ties _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_sort_name_with_case_ties0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7338a25cbbf0>
+
+    def test_sort_name_with_case_ties(tmp_path, monkeypatch):
+        monkeypatch.setattr(module, "os", type("OS", (), {"listdir": staticmethod(lambda path: ["a", "b", "A"])}))
+        result = runner.invoke(COMMAND, ["--dir", str(tmp_path), "--sort", "name"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: ls [OPTIONS]
+E         Try 'ls --help' for help.
+E         
+E         Error: No such option '--sort'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:15: AssertionError
+______________________________ test_sort_reverse _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_sort_reverse0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7338a25cd5e0>
+
+    def test_sort_reverse(tmp_path, monkeypatch):
+        monkeypatch.setattr(module, "os", type("OS", (), {"listdir": staticmethod(lambda path: ["a", "b", "A"])}))
+        result = runner.invoke(COMMAND, ["--dir", str(tmp_path), "--sort", "reverse"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: ls [OPTIONS]
+E         Try 'ls --help' for help.
+E         
+E         Error: No such option '--sort'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:22: AssertionError
+------------ generated xml file: /tmp/click-grading-q19uzd6l/2.xml -------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_sort_name_with_case_ties - AssertionErr...
+FAILED ../tests/test_feature.py::test_sort_reverse - AssertionError: Usage: l...
+2 failed in 0.12s

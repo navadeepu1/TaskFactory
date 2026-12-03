@@ -1,0 +1,675 @@
+{
+  "repository": "pallets/click@cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_release": "8.5.1",
+  "analysis_date": "2026-11-26",
+  "features": [
+    {
+      "id": "feat-001",
+      "slug": "add-version-flag",
+      "title": "Add an opt-in `--version` flag",
+      "feature_type": "cli_option",
+      "description": "Add `add_version_option=True` to Click commands and groups to show the installed Click version.",
+      "difficulty": "medium",
+      "estimated_time": "45 minutes",
+      "status": "ready",
+      "targets": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Command.get_params"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "symbol": "version_option"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/core.py"
+      ],
+      "rationale": "Uses Click’s eager option handling, collision detection, completion parsing and installed distribution metadata.",
+      "success_criteria": [
+        "Expose `add_version_option` on `Command` and through `@click.command` and `@click.group`. Default it to `False`.",
+        "When enabled, `--version` prints `Click <installed version>` and exits with status 0 before required-argument validation or command callbacks.",
+        "Include the flag in help. Preserve an explicit option or a configured help option using `--version`. Leave `click.version_option()` behavior unchanged.",
+        "Apply the setting per command. A parent group’s setting does not enable it on child commands."
+      ],
+      "reference_implementation": "Build a cached eager, callback-free-value option in the command parameter pipeline; read the Click version from installed distribution metadata.",
+      "regression_tests": [
+        "Exercise normal greeting argument defaults, custom help name ordering and the existing application-version decorator."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Command.get_params",
+          "line": 1103,
+          "signature": "get_params(self, ctx: Context)"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "symbol": "version_option",
+          "line": 421,
+          "signature": "version_option(version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any)"
+        }
+      ]
+    },
+    {
+      "id": "feat-002",
+      "slug": "repo-status-command",
+      "title": "Add a `status` subcommand to the repo example",
+      "feature_type": "subcommand",
+      "description": "Extend Click’s repo example with read-only output for the active repository home and configuration.",
+      "difficulty": "medium",
+      "estimated_time": "45 minutes",
+      "status": "ready",
+      "targets": [
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "cli"
+        },
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "Repo.set_config"
+        }
+      ],
+      "files_to_modify": [
+        "examples/repo/repo.py"
+      ],
+      "rationale": "Exercises real group options, a pass decorator, deterministic output and stream separation.",
+      "success_criteria": [
+        "Register `repo status` as a visible subcommand using the group’s current repository context.",
+        "In text mode print the absolute home path as `Repository: <path>` on the first line, then `key=value` on separate lines in key order. For an empty configuration print only the home line.",
+        "Support `--format [text|json]`, default `text`. Emit a JSON object with exactly `home` and `config` in JSON mode, with the final values from repeated `--config` arguments. Keep JSON on stdout and existing verbose diagnostics on stderr.",
+        "Honor the group’s `--repo-home` option and `REPO_HOME` environment variable without creating or modifying files."
+      ],
+      "reference_implementation": "Register a Click command with a choice option and reuse `pass_repo` to render the in-memory state.",
+      "regression_tests": [
+        "Exercise `clone` option parsing and the `delete` command’s existing confirmation guard."
+      ],
+      "current_context": [
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "cli",
+          "line": 44,
+          "signature": "cli(ctx, repo_home, config, verbose)"
+        },
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "Repo.set_config",
+          "line": 14,
+          "signature": "set_config(self, key, value)"
+        }
+      ]
+    },
+    {
+      "id": "feat-003",
+      "slug": "option-envvar-separator",
+      "title": "Configure a multi-value option’s environment delimiter",
+      "feature_type": "option_improvement",
+      "description": "Add `envvar_separator` so a Click option can split a multi-value environment variable on a literal delimiter.",
+      "difficulty": "medium",
+      "estimated_time": "60 minutes",
+      "status": "ready",
+      "targets": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option.value_from_envvar"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "ParamType.split_envvar_value"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/core.py"
+      ],
+      "rationale": "Tests source precedence, typed conversions, repeated tuple options and default splitting.",
+      "success_criteria": [
+        "Add keyword-only `envvar_separator: str | None = None` to `Option` and `@click.option`. Reject an empty string or a non-string value with `ValueError`.",
+        "For a multi-value option, split environment-sourced text using `str.split` with the literal separator, retaining whitespace and empty fields and allowing multi-character separators.",
+        "Continue to group fixed-width `nargs` when `multiple=True`, use normal Click type conversion and prefer explicit CLI input over environment input.",
+        "Leave scalar option values unchanged. Preserve the option type’s existing delimiter when the new setting is omitted."
+      ],
+      "reference_implementation": "Store the selected separator on the option and use it in the existing environment value split before repeated tuple batching.",
+      "regression_tests": [
+        "Exercise the default whitespace and platform path splitting, plus explicit option precedence."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option.value_from_envvar",
+          "line": 3579,
+          "signature": "value_from_envvar(self, ctx: Context)"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "ParamType.split_envvar_value",
+          "line": 205,
+          "signature": "split_envvar_value(self, rv: str)"
+        }
+      ]
+    },
+    {
+      "id": "feat-004",
+      "slug": "path-expand-user",
+      "title": "Expand home-directory paths in `click.Path`",
+      "feature_type": "option_improvement",
+      "description": "Provide an opt-in `expand_user` setting for home-directory expansion when Click converts path inputs.",
+      "difficulty": "medium",
+      "estimated_time": "45 minutes",
+      "status": "ready",
+      "targets": [
+        {
+          "path": "src/click/types.py",
+          "symbol": "Path.convert"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "Path.to_info_dict"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/types.py"
+      ],
+      "rationale": "Combines platform path behavior, existence and resolution checks, and stream sentinel handling.",
+      "success_criteria": [
+        "Add keyword-only `expand_user: bool = False` to `click.Path`. Preserve the existing shape of `to_info_dict()`.",
+        "When enabled, use the platform’s normal user-home expansion before existence checks, symlink resolution and `path_type` conversion.",
+        "Keep the `allow_dash=True` behavior for `-` and preserve literal `~` when expansion is omitted.",
+        "Support both string and `os.PathLike` inputs that `click.Path.convert` already accepts."
+      ],
+      "reference_implementation": "Apply `os.path.expanduser` inside the existing non-dash conversion branch.",
+      "regression_tests": [
+        "Exercise `allow_dash`, path values with `~` when disabled and output type coercion."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/types.py",
+          "symbol": "Path.convert",
+          "line": 1161,
+          "signature": "convert(self, value: str | os.PathLike[str], param: Parameter | None, ctx: Context | None)"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "Path.to_info_dict",
+          "line": 1136,
+          "signature": "to_info_dict(self)"
+        }
+      ]
+    },
+    {
+      "id": "feat-005",
+      "slug": "group-help-heading",
+      "title": "Customize the group command heading in help",
+      "feature_type": "help",
+      "description": "Allow a Click group to choose the label for its list of subcommands in help output.",
+      "difficulty": "medium",
+      "estimated_time": "40 minutes",
+      "status": "ready",
+      "targets": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Group.format_commands"
+        },
+        {
+          "path": "src/click/formatting.py",
+          "symbol": "HelpFormatter.section"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/core.py"
+      ],
+      "rationale": "Requires isolating a group-level help customization from command dispatch and nested help behavior.",
+      "success_criteria": [
+        "Add keyword-only `commands_section_title: str | None = None` to `Group` and support it through `@click.group`.",
+        "When a nonempty custom label is supplied, show it as the command section’s heading. With `None` or an empty string, retain the localized `Commands` heading.",
+        "The label applies only to the group that sets it. Keep the existing ordering, hidden-command filtering and omission of the heading when there are no visible commands."
+      ],
+      "reference_implementation": "Store the setting on the group and use it at the existing `HelpFormatter.section` call, retaining the translated default.",
+      "regression_tests": [
+        "Check default help ordering and hidden-command visibility and confirm subcommand dispatch still works."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Group.format_commands",
+          "line": 1978,
+          "signature": "format_commands(self, ctx: Context, formatter: HelpFormatter)"
+        },
+        {
+          "path": "src/click/formatting.py",
+          "symbol": "HelpFormatter.section",
+          "line": 274,
+          "signature": "section(self, name: str)"
+        }
+      ]
+    },
+    {
+      "id": "feat-006",
+      "slug": "echo-json",
+      "title": "Add a public `click.echo_json` helper",
+      "feature_type": "helper",
+      "description": "Add a JSON output helper that routes structured data through Click’s existing output handling.",
+      "difficulty": "medium",
+      "estimated_time": "40 minutes",
+      "status": "ready",
+      "targets": [
+        {
+          "path": "src/click/utils.py",
+          "symbol": "echo"
+        },
+        {
+          "path": "src/click/__init__.py",
+          "symbol": "echo"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "rationale": "Adds a public utility with serialization, Unicode, stream routing and output behavior to verify.",
+      "success_criteria": [
+        "Export `click.echo_json(value, *, file=None, err=False, indent=None, sort_keys=False)` from Click’s top-level package.",
+        "Serialize with Python JSON, preserve Unicode characters, and write exactly one JSON document followed by a newline. Keep the serializer’s default layout unless indentation or key sorting is requested.",
+        "Use Click’s stream rules for `file` and `err`, with an explicit file taking precedence. Raise `TypeError` before emitting any output if the value cannot be serialized."
+      ],
+      "reference_implementation": "Serialize before calling `click.echo`, then add the public re-export.",
+      "regression_tests": [
+        "Check stderr routing and explicit-file behavior of ordinary `click.echo`."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/utils.py",
+          "symbol": "echo",
+          "line": 240,
+          "signature": "echo(message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None)"
+        },
+        {
+          "path": "src/click/__init__.py",
+          "symbol": "echo",
+          "line": 70,
+          "signature": "from .utils import echo as echo"
+        }
+      ]
+    },
+    {
+      "id": "feat-007",
+      "slug": "naval-quiet-flag",
+      "title": "Add a quiet flag to the naval example",
+      "feature_type": "cli_option",
+      "description": "Give `naval ship move` a `--quiet` switch to suppress the normal movement message.",
+      "difficulty": "easy",
+      "estimated_time": "30 minutes",
+      "status": "candidate",
+      "targets": [
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship_move"
+        }
+      ],
+      "files_to_modify": [
+        "examples/naval/naval.py"
+      ],
+      "rationale": "Tests option ordering, default behavior and scoped callback effects.",
+      "success_criteria": [
+        "Keep position and speed parsing unchanged; suppress the normal message with `--quiet`, then exit successfully."
+      ],
+      "reference_implementation": "Add a boolean flag to `ship_move` and guard its output.",
+      "regression_tests": [
+        "Check the default movement text and speed option."
+      ],
+      "current_context": [
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship_move",
+          "line": 32,
+          "signature": "ship_move(ship, x, y, speed)"
+        }
+      ]
+    },
+    {
+      "id": "feat-008",
+      "slug": "naval-ship-distance",
+      "title": "Add a naval `ship distance` subcommand",
+      "feature_type": "subcommand",
+      "description": "Add a command that prints the straight-line distance between two coordinate pairs.",
+      "difficulty": "medium",
+      "estimated_time": "45 minutes",
+      "status": "candidate",
+      "targets": [
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship"
+        },
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship_move"
+        }
+      ],
+      "files_to_modify": [
+        "examples/naval/naval.py"
+      ],
+      "rationale": "Practices command registration, numeric argument errors and a deterministic output contract.",
+      "success_criteria": [
+        "Accept four finite floating-point coordinates (x1 y1 x2 y2). Report `math.hypot(x2-x1, y2-y1)` with two decimal places. Reject non-finite coordinates with a Click parameter error."
+      ],
+      "reference_implementation": "Register a new child of `ship` and use a finite-float callback and `math.hypot`.",
+      "regression_tests": [
+        "Keep `ship new` and `ship move` dispatch and help working."
+      ],
+      "current_context": [
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship",
+          "line": 16,
+          "signature": "ship()"
+        },
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship_move",
+          "line": 32,
+          "signature": "ship_move(ship, x, y, speed)"
+        }
+      ]
+    },
+    {
+      "id": "feat-009",
+      "slug": "repo-config-lookup",
+      "title": "Add `repo config get` to the example",
+      "feature_type": "subcommand",
+      "description": "Expose a read-only lookup of a single override from the current repository context.",
+      "difficulty": "medium",
+      "estimated_time": "40 minutes",
+      "status": "candidate",
+      "targets": [
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "cli"
+        },
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "Repo.set_config"
+        }
+      ],
+      "files_to_modify": [
+        "examples/repo/repo.py"
+      ],
+      "rationale": "Tests nested group invocation, inherited context and missing-key errors.",
+      "success_criteria": [
+        "Print only the selected value. Unknown keys should produce a Click usage error. Preserve the latest value for duplicate overrides."
+      ],
+      "reference_implementation": "Add a nested `config` group with a `get` command using `pass_repo`.",
+      "regression_tests": [
+        "Confirm clone, delete confirmation and global config parsing retain existing behavior."
+      ],
+      "current_context": [
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "cli",
+          "line": 44,
+          "signature": "cli(ctx, repo_home, config, verbose)"
+        },
+        {
+          "path": "examples/repo/repo.py",
+          "symbol": "Repo.set_config",
+          "line": 14,
+          "signature": "set_config(self, key, value)"
+        }
+      ]
+    },
+    {
+      "id": "feat-010",
+      "slug": "duration-parameter-type",
+      "title": "Add a duration parameter type",
+      "feature_type": "helper",
+      "description": "Parse non-negative whole-number durations with `s`, `m` or `h` units into seconds.",
+      "difficulty": "medium",
+      "estimated_time": "60 minutes",
+      "status": "candidate",
+      "targets": [
+        {
+          "path": "src/click/types.py",
+          "symbol": "IntParamType"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "ParamType.fail"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "rationale": "Exercises conversion, error reporting and public API registration.",
+      "success_criteria": [
+        "Accept one integer and a lowercase unit, convert it to seconds, and reject malformed input with a Click parameter error."
+      ],
+      "reference_implementation": "Implement a `ParamType[int]` with full-string matching and export its instance as `click.DURATION`.",
+      "regression_tests": [
+        "Check integer and float types and their existing error formats."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/types.py",
+          "symbol": "IntParamType",
+          "line": 736,
+          "signature": "IntParamType"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "ParamType.fail",
+          "line": 215,
+          "signature": "fail(self, message: str, param: Parameter | None=None, ctx: Context | None=None)"
+        }
+      ]
+    },
+    {
+      "id": "feat-011",
+      "slug": "hidden-options-in-help",
+      "title": "Add an opt-in help view for hidden options",
+      "feature_type": "help",
+      "description": "Allow a command’s generated help to show hidden options under an explicit per-context setting.",
+      "difficulty": "medium",
+      "estimated_time": "60 minutes",
+      "status": "candidate",
+      "targets": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Command.format_options"
+        },
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option.get_help_record"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/core.py"
+      ],
+      "rationale": "Requires tracing help formatting and keeping hiding semantics distinct from option parsing.",
+      "success_criteria": [
+        "Keep hidden options absent by default. Show them on opt-in without changing completion or mutating the command’s options."
+      ],
+      "reference_implementation": "Add a context setting and honor it during `get_help_record`.",
+      "regression_tests": [
+        "Check default help, parser behavior and option completion."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/core.py",
+          "symbol": "Command.format_options",
+          "line": 1296,
+          "signature": "format_options(self, ctx: Context, formatter: HelpFormatter)"
+        },
+        {
+          "path": "src/click/core.py",
+          "symbol": "Option.get_help_record",
+          "line": 3398,
+          "signature": "get_help_record(self, ctx: Context)"
+        }
+      ]
+    },
+    {
+      "id": "feat-012",
+      "slug": "color-choice-aliases",
+      "title": "Support explicit aliases for `click.Choice`",
+      "feature_type": "option_improvement",
+      "description": "Add declared aliases that normalize to canonical choice values.",
+      "difficulty": "medium",
+      "estimated_time": "75 minutes",
+      "status": "candidate",
+      "targets": [
+        {
+          "path": "src/click/types.py",
+          "symbol": "Choice.convert"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "Choice.normalize_choice"
+        }
+      ],
+      "files_to_modify": [
+        "src/click/types.py"
+      ],
+      "rationale": "Exercises choice normalization, ambiguity validation and canonical return values.",
+      "success_criteria": [
+        "Resolve explicit aliases through the same case policy as canonical choices. Reject collisions and unknown targets during construction. Keep canonical choices in help."
+      ],
+      "reference_implementation": "Build a validated alias map and consult it after normalizing input.",
+      "regression_tests": [
+        "Check ordinary case-sensitive, case-insensitive and enum choice conversions."
+      ],
+      "current_context": [
+        {
+          "path": "src/click/types.py",
+          "symbol": "Choice.convert",
+          "line": 454,
+          "signature": "convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)"
+        },
+        {
+          "path": "src/click/types.py",
+          "symbol": "Choice.normalize_choice",
+          "line": 406,
+          "signature": "normalize_choice(self, choice: object, ctx: Context | None)"
+        }
+      ]
+    },
+    {
+      "id": "auto-aliases-push-output-format",
+      "slug": "aliases-push-output-format",
+      "title": "Add JSON output to the aliases example’s `push` command",
+      "feature_type": "cli_option",
+      "description": "Add JSON output to the aliases example’s `push` command while preserving its default behavior.",
+      "difficulty": "easy",
+      "estimated_time": "30 minutes",
+      "status": "discovered",
+      "targets": [
+        {
+          "path": "examples/aliases/aliases.py",
+          "symbol": "push"
+        }
+      ],
+      "files_to_modify": [
+        "examples/aliases/aliases.py"
+      ],
+      "rationale": "The callback has one statically identifiable output message.",
+      "success_criteria": [
+        "Add `--output-format [text|json]` with `text` as its default.",
+        "In JSON mode print exactly one object with a single string field named `message`. Use the same message as text output.",
+        "Keep existing invocation and default output behavior."
+      ],
+      "reference_implementation": "Extend the discovered callback using Click’s option and output APIs.",
+      "regression_tests": [
+        "Use representative inputs to check the command’s unchanged default output."
+      ],
+      "discovery_rule": "output-format",
+      "current_context": [
+        {
+          "path": "examples/aliases/aliases.py",
+          "symbol": "push",
+          "line": 102,
+          "signature": "push()"
+        }
+      ]
+    },
+    {
+      "id": "auto-naval-ship-new-repeat",
+      "slug": "naval-ship-new-repeat",
+      "title": "Add a bounded repeat option to the naval example’s `new` command",
+      "feature_type": "cli_option",
+      "description": "Add a bounded repeat option to the naval example’s `new` command while preserving its default behavior.",
+      "difficulty": "easy",
+      "estimated_time": "30 minutes",
+      "status": "discovered",
+      "targets": [
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship_new"
+        }
+      ],
+      "files_to_modify": [
+        "examples/naval/naval.py"
+      ],
+      "rationale": "The callback has one statically identifiable output message.",
+      "success_criteria": [
+        "Add `--repeat COUNT` with a default of 1 and an inclusive range of 1 to 5.",
+        "Print the existing message once per line exactly COUNT times. Reject invalid counts with a Click parameter error.",
+        "Keep existing invocation and default output behavior."
+      ],
+      "reference_implementation": "Extend the discovered callback using Click’s option and output APIs.",
+      "regression_tests": [
+        "Use representative inputs to check the command’s unchanged default output."
+      ],
+      "discovery_rule": "repeat",
+      "current_context": [
+        {
+          "path": "examples/naval/naval.py",
+          "symbol": "ship_new",
+          "line": 22,
+          "signature": "ship_new(name)"
+        }
+      ]
+    },
+    {
+      "id": "auto-aliases-pull-output-format",
+      "slug": "aliases-pull-output-format",
+      "title": "Add JSON output to the aliases example’s `pull` command",
+      "feature_type": "cli_option",
+      "description": "Add JSON output to the aliases example’s `pull` command while preserving its default behavior.",
+      "difficulty": "easy",
+      "estimated_time": "30 minutes",
+      "status": "discovered",
+      "targets": [
+        {
+          "path": "examples/aliases/aliases.py",
+          "symbol": "pull"
+        }
+      ],
+      "files_to_modify": [
+        "examples/aliases/aliases.py"
+      ],
+      "rationale": "The callback has one statically identifiable output message.",
+      "success_criteria": [
+        "Add `--output-format [text|json]` with `text` as its default.",
+        "In JSON mode print exactly one object with a single string field named `message`. Use the same message as text output.",
+        "Keep existing invocation and default output behavior."
+      ],
+      "reference_implementation": "Extend the discovered callback using Click’s option and output APIs.",
+      "regression_tests": [
+        "Use representative inputs to check the command’s unchanged default output."
+      ],
+      "discovery_rule": "output-format",
+      "current_context": [
+        {
+          "path": "examples/aliases/aliases.py",
+          "symbol": "pull",
+          "line": 108,
+          "signature": "pull()"
+        }
+      ]
+    }
+  ],
+  "recommendations": {
+    "best_first_feature": "feat-001",
+    "pipeline_approach": "Curated feature specifications with source inspection and deterministic template generation",
+    "harbor_task_format": "Harbor 0.25.x task metadata and entry points with a local Python environment"
+  }
+}

@@ -1,0 +1,38 @@
+.                                                                        [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-b9lxs4oj\0.xml -
+1 passed in 0.19s
+..                                                                       [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-b9lxs4oj\1.xml -
+2 passed in 0.42s
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______________________________ test_new_option _______________________________
+
+    def test_new_option():
+        repeated = invoke("--repeat", "5")
+>       assert repeated.exit_code == 0, repeated.output
+E       AssertionError: Usage: new [OPTIONS] NAME
+E         Try 'new --help' for help.
+E         
+E         Error: No such option '--repeat'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+..\tests\test_feature.py:21: AssertionError
+__________________________ test_option_is_documented __________________________
+
+    def test_option_is_documented():
+>       assert '--repeat' in CliRunner().invoke(COMMAND, ['--help']).stdout
+E       AssertionError: assert '--repeat' in 'Usage: new [OPTIONS] NAME\n\n  Creates a new ship.\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: new [OPTIONS] NAME\n\n  Creates a new ship.\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.stdout
+E        +    where <Result okay> = invoke(COMMAND, ['--help'])
+E        +      where invoke = <click.testing.CliRunner object at 0x000001A6D4C60470>.invoke
+E        +        where <click.testing.CliRunner object at 0x000001A6D4C60470> = CliRunner()
+
+..\tests\test_feature.py:30: AssertionError
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-b9lxs4oj\2.xml -
+=========================== short test summary info ===========================
+FAILED ..\tests\test_feature.py::test_new_option - AssertionError: Usage: new...
+FAILED ..\tests\test_feature.py::test_option_is_documented - AssertionError: ...
+2 failed in 0.28s

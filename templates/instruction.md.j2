@@ -1,0 +1,18 @@
+# {{ feature.title }}
+
+{{ feature.description }}
+
+The workspace is a checkout of `pallets/click` at commit `{{ commit }}`. Use Python 3.10 or newer and follow the existing Click API conventions.
+
+## Requirements
+
+{% for criterion in feature.success_criteria -%}
+- {{ criterion }}
+{% endfor %}
+## Scope
+
+{% for path in feature.files_to_modify -%}
+- `{{ path }}`
+{% endfor %}
+
+Preserve existing behaviors outside the requirements and keep the existing test expectations. Use the checkout's pytest suite for regression checks.

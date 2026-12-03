@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-aliases-push-output-format"
+    },
+    "trial_name": "task-aliases-push-output-format-oracle",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-native",
+    "environment": {
+        "import_path": "harbor_native:NativeTrialEnvironment",
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore",
+        "kwargs": {
+            "repo_source": "N:\\hackathons\\.cache\\click-history"
+        }
+    }
+}

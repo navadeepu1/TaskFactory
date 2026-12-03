@@ -1,0 +1,9 @@
+.                                                                        [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-q6_msggb\0.xml -
+1 passed in 0.22s
+..                                                                       [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-q6_msggb\1.xml -
+2 passed in 0.37s
+..                                                                       [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-q6_msggb\2.xml -
+2 passed in 0.17s

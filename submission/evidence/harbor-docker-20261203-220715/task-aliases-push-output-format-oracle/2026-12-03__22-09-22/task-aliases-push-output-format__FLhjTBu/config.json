@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-aliases-push-output-format"
+    },
+    "trial_name": "task-aliases-push-output-format__FLhjTBu",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-aliases-push-output-format-oracle\\2026-12-03__22-09-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3a3c415c-2ef8-4aba-87dc-04036d3e7afd"
+}

@@ -1,0 +1,9 @@
+.                                                                        [100%]
+------------ generated xml file: /tmp/click-grading-aeau8bkf/0.xml -------------
+1 passed in 0.05s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-aeau8bkf/1.xml -------------
+2 passed in 0.26s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-aeau8bkf/2.xml -------------
+2 passed in 0.06s

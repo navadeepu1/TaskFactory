@@ -1,0 +1,45 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2868,6 +2868,8 @@
+         actual value. This is particularly useful for dynamic options.
+         For single option boolean flags, the default remains hidden if
+         its value is ``False``.
++    :param envvar_separator: Literal separator for multi-value environment input.
++        Defaults to using the parameter type's environment separator.
+     :param show_envvar: Controls if an environment variable should be
+         shown on the help page and error messages.
+         Normally, environment variables are not shown.
+@@ -2967,6 +2969,8 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        *,
++        envvar_separator: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -3025,6 +3029,11 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if envvar_separator is not None and (
++            not isinstance(envvar_separator, str) or not envvar_separator
++        ):
++            raise ValueError("envvar_separator must be a nonempty string or None.")
++        self.envvar_separator = envvar_separator
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3578,7 +3587,11 @@
+         # Split the envvar value if it is allowed to be repeated.
+         value_depth = (self.nargs != 1) + bool(self.multiple)
+         if value_depth > 0:
+-            multi_rv = self.type.split_envvar_value(rv)
++            multi_rv = (
++                self.type.split_envvar_value(rv)
++                if self.envvar_separator is None
++                else rv.split(self.envvar_separator)
++            )
+             if self.multiple and self.nargs != 1:
+                 multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]
+ 

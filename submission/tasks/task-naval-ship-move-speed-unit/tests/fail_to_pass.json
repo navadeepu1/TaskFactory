@@ -1,0 +1,4 @@
+[
+  "test_feature.py::test_speed_conversion",
+  "test_feature.py::test_default_speed_in_metric_mode"
+]

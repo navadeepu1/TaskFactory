@@ -1,0 +1,9 @@
+.                                                                        [100%]
+------------ generated xml file: /tmp/click-grading-de51lszh/0.xml -------------
+1 passed in 0.07s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-de51lszh/1.xml -------------
+2 passed in 0.31s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-de51lszh/2.xml -------------
+2 passed in 0.07s

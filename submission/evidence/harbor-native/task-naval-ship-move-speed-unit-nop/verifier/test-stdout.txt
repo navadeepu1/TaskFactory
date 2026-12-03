@@ -1,0 +1,41 @@
+.                                                                        [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-a4fpnhvu\0.xml -
+1 passed in 0.21s
+..                                                                       [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-a4fpnhvu\1.xml -
+2 passed in 0.36s
+FF                                                                       [100%]
+================================== FAILURES ===================================
+____________________________ test_speed_conversion ____________________________
+
+    def test_speed_conversion():
+        result = runner.invoke(COMMAND, ["--speed", "37", "--speed-unit", "km/h", "Ada", "1", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: move [OPTIONS] SHIP X Y
+E         Try 'move --help' for help.
+E         
+E         Error: No such option '--speed-unit'. Did you mean '--speed'?
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+..\tests\test_feature.py:14: AssertionError
+______________________ test_default_speed_in_metric_mode ______________________
+
+    def test_default_speed_in_metric_mode():
+        result = runner.invoke(COMMAND, ["--speed-unit", "km/h", "Ada", "1", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: move [OPTIONS] SHIP X Y
+E         Try 'move --help' for help.
+E         
+E         Error: No such option '--speed-unit'. Did you mean '--speed'?
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+..\tests\test_feature.py:20: AssertionError
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-a4fpnhvu\2.xml -
+=========================== short test summary info ===========================
+FAILED ..\tests\test_feature.py::test_speed_conversion - AssertionError: Usag...
+FAILED ..\tests\test_feature.py::test_default_speed_in_metric_mode - Assertio...
+2 failed in 0.20s

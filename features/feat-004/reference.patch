@@ -1,0 +1,48 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1070,8 +1070,9 @@
+     :param writable: if true, a writable check is performed.
+     :param executable: if true, an executable check is performed.
+     :param resolve_path: Make the value absolute and resolve any
+-        symlinks. A ``~`` is not expanded, as this is supposed to be
+-        done by the shell only.
++        symlinks.
++    :param expand_user: Expand a leading home-directory marker before
++        resolving or checking the path. Disabled by default.
+     :param allow_dash: Allow a single dash as a value, which indicates
+         a standard stream (but does not open it). Use
+         :func:`~click.open_file` to handle opening this value.
+@@ -1102,6 +1103,7 @@
+     executable: bool
+     resolve_path: bool
+     allow_dash: bool
++    expand_user: bool
+     name: str
+ 
+     def __init__(
+@@ -1115,6 +1117,8 @@
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        *,
++        expand_user: bool = False,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1123,6 +1127,7 @@
+         self.writable = writable
+         self.executable = executable
+         self.resolve_path = resolve_path
++        self.expand_user = expand_user
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
+ 
+@@ -1170,6 +1175,8 @@
+         is_dash = self.file_okay and self.allow_dash and rv == dash
+ 
+         if not is_dash:
++            if self.expand_user:
++                rv = os.path.expanduser(rv)
+             if self.resolve_path:
+                 rv = os.path.realpath(rv)
+ 

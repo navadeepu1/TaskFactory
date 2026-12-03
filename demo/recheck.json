@@ -1,0 +1,61 @@
+[
+  {
+    "task": "task-add-version-flag",
+    "passed": true,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": null,
+    "checks": {
+      "baseline_feature": {
+        "status": "PASS",
+        "expected_outcome": "feature absent",
+        "expected_outcome_observed": true,
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "log": "(\"-\")\n    \n            if sep and suffix in {\"command\", \"cmd\", \"group\", \"grp\"}:\n                cmd_name = cmd_left\n    \n>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'add_version_option'\n\nsrc\\click\\decorators.py:248: TypeError\n_____________ test_group_setting_is_independent_of_child_commands _____________\n\n    def test_group_setting_is_independent_of_child_commands():\n>       @click.group(add_version_option=True)\n\nN:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py:25: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <[AttributeError(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x15db261e780>\nname = 'cli', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'add_version_option': True, 'callback': <function test_group_setting_is_independent_of_child_commands.<locals>.cli at 0x0000015DB4795620>, 'help': None, 'params': []}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'add_version_option'\n\nsrc\\click\\core.py:1743: TypeError\n_____________ test_application_version_decorator_takes_precedence _____________\n\n    def test_application_version_decorator_takes_precedence():\n>       @click.command(add_version_option=True)\n\nN:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py:40: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nf = <function test_application_version_decorator_takes_precedence.<locals>.cli at 0x0000015DB47958A0>\n\n    def decorator(f: _AnyCallable) -> CmdType:\n        if isinstance(f, Command):\n            raise TypeError(\"Attempted to convert a callback into a command twice.\")\n    \n        attr_params = attrs.pop(\"params\", None)\n        params = attr_params if attr_params is not None else []\n    \n        try:\n            decorator_params = f.__click_params__  # type: ignore\n        except AttributeError:\n            pass\n        else:\n            del f.__click_params__  # type: ignore\n            params.extend(reversed(decorator_params))\n    \n        if attrs.get(\"help\") is None:\n            attrs[\"help\"] = f.__doc__\n    \n        if t.TYPE_CHECKING:\n            assert cls is not None\n            assert not callable(name)\n    \n        if name is not None:\n            cmd_name = name\n        else:\n            cmd_name = f.__name__.lower().replace(\"_\", \"-\")\n            cmd_left, sep, suffix = cmd_name.rpartition(\"-\")\n    \n            if sep and suffix in {\"command\", \"cmd\", \"group\", \"grp\"}:\n                cmd_name = cmd_left\n    \n>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'add_version_option'\n\nsrc\\click\\decorators.py:248: TypeError\n________________ test_configured_help_option_takes_precedence _________________\n\n    def test_configured_help_option_takes_precedence():\n>       @click.command(add_version_option=True, context_settings={\"help_option_names\": [\"--version\"]})\n\nN:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py:51: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nf = <function test_configured_help_option_takes_precedence.<locals>.cli at 0x0000015DB47960C0>\n\n    def decorator(f: _AnyCallable) -> CmdType:\n        if isinstance(f, Command):\n            raise TypeError(\"Attempted to convert a callback into a command twice.\")\n    \n        attr_params = attrs.pop(\"params\", None)\n        params = attr_params if attr_params is not None else []\n    \n        try:\n            decorator_params = f.__click_params__  # type: ignore\n        except AttributeError:\n            pass\n        else:\n            del f.__click_params__  # type: ignore\n            params.extend(reversed(decorator_params))\n    \n        if attrs.get(\"help\") is None:\n            attrs[\"help\"] = f.__doc__\n    \n        if t.TYPE_CHECKING:\n            assert cls is not None\n            assert not callable(name)\n    \n        if name is not None:\n            cmd_name = name\n        else:\n            cmd_name = f.__name__.lower().replace(\"_\", \"-\")\n            cmd_left, sep, suffix = cmd_name.rpartition(\"-\")\n    \n            if sep and suffix in {\"command\", \"cmd\", \"group\", \"grp\"}:\n                cmd_name = cmd_left\n    \n>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'add_version_option'\n\nsrc\\click\\decorators.py:248: TypeError\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-v0np59tj\\baseline_feature.xml -\n=========================== short test summary info ===========================\nFAILED N:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py::test_eager_version_bypasses_required_argument_and_callback\nFAILED N:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py::test_group_setting_is_independent_of_child_commands\nFAILED N:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py::test_application_version_decorator_takes_precedence\nFAILED N:\\hackathons\\demo\\task-add-version-flag\\tests\\test_feature.py::test_configured_help_option_takes_precedence\n4 failed in 0.57s"
+      },
+      "baseline_regression": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-v0np59tj\\baseline_regression.xml -\n2 passed in 0.15s"
+      },
+      "solution_feature": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "....                                                                     [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-v0np59tj\\solution_feature.xml -\n4 passed in 0.17s"
+      },
+      "solution_regression": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-v0np59tj\\solution_regression.xml -\n2 passed in 0.11s"
+      }
+    },
+    "baseline_reward": 0,
+    "solution_reward": 1
+  }
+]

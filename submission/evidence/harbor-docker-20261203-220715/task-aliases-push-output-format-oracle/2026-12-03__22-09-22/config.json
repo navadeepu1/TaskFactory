@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__22-09-22",
+    "jobs_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-aliases-push-output-format-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "N:\\hackathons\\submission\\tasks\\task-aliases-push-output-format"
+        }
+    ]
+}

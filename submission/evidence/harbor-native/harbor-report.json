@@ -1,0 +1,92 @@
+[
+  {
+    "task": "task-aliases-push-output-format",
+    "agent": "nop",
+    "expected_reward": 0,
+    "reward": 0.0,
+    "passed": true,
+    "trial_dir": "task-aliases-push-output-format-nop",
+    "error": null
+  },
+  {
+    "task": "task-aliases-push-output-format",
+    "agent": "oracle",
+    "expected_reward": 1,
+    "reward": 1.0,
+    "passed": true,
+    "trial_dir": "task-aliases-push-output-format-oracle",
+    "error": null
+  },
+  {
+    "task": "task-completion-ls-sort",
+    "agent": "nop",
+    "expected_reward": 0,
+    "reward": 0.0,
+    "passed": true,
+    "trial_dir": "task-completion-ls-sort-nop",
+    "error": null
+  },
+  {
+    "task": "task-completion-ls-sort",
+    "agent": "oracle",
+    "expected_reward": 1,
+    "reward": 1.0,
+    "passed": true,
+    "trial_dir": "task-completion-ls-sort-oracle",
+    "error": null
+  },
+  {
+    "task": "task-completion-show-env-redact",
+    "agent": "nop",
+    "expected_reward": 0,
+    "reward": 0.0,
+    "passed": true,
+    "trial_dir": "task-completion-show-env-redact-nop",
+    "error": null
+  },
+  {
+    "task": "task-completion-show-env-redact",
+    "agent": "oracle",
+    "expected_reward": 1,
+    "reward": 1.0,
+    "passed": true,
+    "trial_dir": "task-completion-show-env-redact-oracle",
+    "error": null
+  },
+  {
+    "task": "task-naval-ship-move-speed-unit",
+    "agent": "nop",
+    "expected_reward": 0,
+    "reward": 0.0,
+    "passed": true,
+    "trial_dir": "task-naval-ship-move-speed-unit-nop",
+    "error": null
+  },
+  {
+    "task": "task-naval-ship-move-speed-unit",
+    "agent": "oracle",
+    "expected_reward": 1,
+    "reward": 1.0,
+    "passed": true,
+    "trial_dir": "task-naval-ship-move-speed-unit-oracle",
+    "error": null
+  },
+  {
+    "task": "task-naval-ship-new-repeat",
+    "agent": "nop",
+    "expected_reward": 0,
+    "reward": 0.0,
+    "passed": true,
+    "trial_dir": "task-naval-ship-new-repeat-nop",
+    "error": null
+  },
+  {
+    "task": "task-naval-ship-new-repeat",
+    "agent": "oracle",
+    "expected_reward": 1,
+    "reward": 1.0,
+    "passed": true,
+    "trial_dir": "task-naval-ship-new-repeat-oracle",
+    "error": null
+  }
+]

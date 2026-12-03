@@ -1,0 +1,5 @@
+[
+  "test_regression.py::test_default_knot_speed",
+  "tests/test_commands.py::test_group_add_command_name",
+  "tests/test_options.py::test_invalid_option"
+]

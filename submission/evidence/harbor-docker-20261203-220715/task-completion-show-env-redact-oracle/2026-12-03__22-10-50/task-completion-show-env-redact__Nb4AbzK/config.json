@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-completion-show-env-redact"
+    },
+    "trial_name": "task-completion-show-env-redact__Nb4AbzK",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-completion-show-env-redact-oracle\\2026-12-03__22-10-50",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7db9f231-708c-4853-b777-6340139e0d79"
+}

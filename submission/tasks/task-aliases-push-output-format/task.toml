@@ -1,0 +1,27 @@
+schema_version = "1.4"
+source = "https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[task]
+name = "coding-task-factory/aliases-push-output-format"
+version = "1.0.0"
+description = "Add JSON output to the aliases example’s `push` command while preserving its default behavior."
+authors = [{ name = "TeraBot" }]
+
+[metadata]
+repository = "pallets/click"
+baseline_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+package_mode = "container"
+baseline_release = "8.5.1"
+feature_id = "auto-aliases-push-output-format"
+difficulty = "easy"
+category = "cli_option"
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+workdir = "/workspace"
+cpus = 1
+memory_mb = 2048

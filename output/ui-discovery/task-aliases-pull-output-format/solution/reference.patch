@@ -1,0 +1,21 @@
+--- a/examples/aliases/aliases.py
++++ b/examples/aliases/aliases.py
+@@ -105,9 +105,16 @@
+ 
+ 
+ @cli.command()
+-def pull():
++@click.option("--output-format", type=click.Choice(["text", "json"]), default="text", help="Output format.")
++def pull(output_format):
+     """Pulls changes."""
+-    click.echo("Pull")
++    message = "Pull"
++    if output_format == "json":
++        import json
++
++        click.echo(json.dumps({"message": message}, ensure_ascii=False))
++    else:
++        click.echo(message)
+ 
+ 
+ @cli.command()

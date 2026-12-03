@@ -1,0 +1,407 @@
+[
+  {
+    "task": "task-aliases-push-output-format",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "checks": {
+      "baseline_feature": {
+        "status": "PASS",
+        "expected_outcome": "feature absent",
+        "expected_outcome_observed": true,
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_______________________________ test_new_option _______________________________\n\n    def test_new_option():\n        result = invoke(\"--output-format\", \"json\")\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: push [OPTIONS]\nE         Try 'push --help' for help.\nE         \nE         Error: No such option '--output-format'.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-aliases-push-output-format\\tests\\test_feature.py:23: AssertionError\n__________________________ test_option_is_documented __________________________\n\n    def test_option_is_documented():\n>       assert '--output-format' in CliRunner().invoke(COMMAND, ['--help']).stdout\nE       AssertionError: assert '--output-format' in 'Usage: push [OPTIONS]\\n\\n  Pushes changes.\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nE        +  where 'Usage: push [OPTIONS]\\n\\n  Pushes changes.\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.stdout\nE        +    where <Result okay> = invoke(COMMAND, ['--help'])\nE        +      where invoke = <click.testing.CliRunner object at 0x0000026196506570>.invoke\nE        +        where <click.testing.CliRunner object at 0x0000026196506570> = CliRunner()\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-aliases-push-output-format\\tests\\test_feature.py:32: AssertionError\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-1tsykniw\\baseline_feature.xml -\n=========================== short test summary info ===========================\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-aliases-push-output-format\\tests\\test_feature.py::test_new_option\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-aliases-push-output-format\\tests\\test_feature.py::test_option_is_documented\n2 failed in 0.35s"
+      },
+      "baseline_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-1tsykniw\\baseline_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-aliases-push-output-format\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.70s"
+      },
+      "baseline_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-1tsykniw\\baseline_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.00s"
+      },
+      "solution_feature": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-1tsykniw\\solution_feature.xml -\n2 passed in 0.09s"
+      },
+      "solution_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-1tsykniw\\solution_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-aliases-push-output-format\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.56s"
+      },
+      "solution_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-1tsykniw\\solution_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.58s"
+      }
+    },
+    "baseline_reward": null,
+    "solution_reward": null
+  },
+  {
+    "task": "task-naval-ship-new-repeat",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "checks": {
+      "baseline_feature": {
+        "status": "PASS",
+        "expected_outcome": "feature absent",
+        "expected_outcome_observed": true,
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_______________________________ test_new_option _______________________________\n\n    def test_new_option():\n        repeated = invoke(\"--repeat\", \"5\")\n>       assert repeated.exit_code == 0, repeated.output\nE       AssertionError: Usage: new [OPTIONS] NAME\nE         Try 'new --help' for help.\nE         \nE         Error: No such option '--repeat'.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-new-repeat\\tests\\test_feature.py:21: AssertionError\n__________________________ test_option_is_documented __________________________\n\n    def test_option_is_documented():\n>       assert '--repeat' in CliRunner().invoke(COMMAND, ['--help']).stdout\nE       AssertionError: assert '--repeat' in 'Usage: new [OPTIONS] NAME\\n\\n  Creates a new ship.\\n\\nOptions:\\n  --help  Show this message and exit.\\n'\nE        +  where 'Usage: new [OPTIONS] NAME\\n\\n  Creates a new ship.\\n\\nOptions:\\n  --help  Show this message and exit.\\n' = <Result okay>.stdout\nE        +    where <Result okay> = invoke(COMMAND, ['--help'])\nE        +      where invoke = <click.testing.CliRunner object at 0x000001AD4B0501D0>.invoke\nE        +        where <click.testing.CliRunner object at 0x000001AD4B0501D0> = CliRunner()\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-new-repeat\\tests\\test_feature.py:30: AssertionError\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-gdj5k7aj\\baseline_feature.xml -\n=========================== short test summary info ===========================\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-new-repeat\\tests\\test_feature.py::test_new_option\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-new-repeat\\tests\\test_feature.py::test_option_is_documented\n2 failed in 0.26s"
+      },
+      "baseline_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-gdj5k7aj\\baseline_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-new-repeat\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.62s"
+      },
+      "baseline_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-gdj5k7aj\\baseline_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.13s"
+      },
+      "solution_feature": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-gdj5k7aj\\solution_feature.xml -\n2 passed in 0.10s"
+      },
+      "solution_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-gdj5k7aj\\solution_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-new-repeat\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.56s"
+      },
+      "solution_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-gdj5k7aj\\solution_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.17s"
+      }
+    },
+    "baseline_reward": null,
+    "solution_reward": null
+  },
+  {
+    "task": "task-naval-ship-move-speed-unit",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "checks": {
+      "baseline_feature": {
+        "status": "PASS",
+        "expected_outcome": "feature absent",
+        "expected_outcome_observed": true,
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_speed_conversion ____________________________\n\n    def test_speed_conversion():\n        result = runner.invoke(COMMAND, [\"--speed\", \"37\", \"--speed-unit\", \"km/h\", \"Ada\", \"1\", \"2\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: move [OPTIONS] SHIP X Y\nE         Try 'move --help' for help.\nE         \nE         Error: No such option '--speed-unit'. Did you mean '--speed'?\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-move-speed-unit\\tests\\test_feature.py:14: AssertionError\n______________________ test_default_speed_in_metric_mode ______________________\n\n    def test_default_speed_in_metric_mode():\n        result = runner.invoke(COMMAND, [\"--speed-unit\", \"km/h\", \"Ada\", \"1\", \"2\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: move [OPTIONS] SHIP X Y\nE         Try 'move --help' for help.\nE         \nE         Error: No such option '--speed-unit'. Did you mean '--speed'?\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-move-speed-unit\\tests\\test_feature.py:20: AssertionError\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-b96fm184\\baseline_feature.xml -\n=========================== short test summary info ===========================\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-move-speed-unit\\tests\\test_feature.py::test_speed_conversion\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-move-speed-unit\\tests\\test_feature.py::test_default_speed_in_metric_mode\n2 failed in 0.25s"
+      },
+      "baseline_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-b96fm184\\baseline_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-move-speed-unit\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.60s"
+      },
+      "baseline_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-b96fm184\\baseline_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.85s"
+      },
+      "solution_feature": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-b96fm184\\solution_feature.xml -\n2 passed in 0.07s"
+      },
+      "solution_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-b96fm184\\solution_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-naval-ship-move-speed-unit\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.53s"
+      },
+      "solution_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-b96fm184\\solution_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.07s"
+      }
+    },
+    "baseline_reward": null,
+    "solution_reward": null
+  },
+  {
+    "task": "task-completion-ls-sort",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "checks": {
+      "baseline_feature": {
+        "status": "PASS",
+        "expected_outcome": "feature absent",
+        "expected_outcome_observed": true,
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n________________________ test_sort_name_with_case_ties ________________________\n\ntmp_path = WindowsPath('C:/Users/navad/AppData/Local/Temp/pytest-of-navad/pytest-108/test_sort_name_with_case_ties0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023118BB6060>\n\n    def test_sort_name_with_case_ties(tmp_path, monkeypatch):\n        monkeypatch.setattr(module, \"os\", type(\"OS\", (), {\"listdir\": staticmethod(lambda path: [\"a\", \"b\", \"A\"])}))\n        result = runner.invoke(COMMAND, [\"--dir\", str(tmp_path), \"--sort\", \"name\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: ls [OPTIONS]\nE         Try 'ls --help' for help.\nE         \nE         Error: No such option '--sort'.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-ls-sort\\tests\\test_feature.py:15: AssertionError\n______________________________ test_sort_reverse ______________________________\n\ntmp_path = WindowsPath('C:/Users/navad/AppData/Local/Temp/pytest-of-navad/pytest-108/test_sort_reverse0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023118B72F30>\n\n    def test_sort_reverse(tmp_path, monkeypatch):\n        monkeypatch.setattr(module, \"os\", type(\"OS\", (), {\"listdir\": staticmethod(lambda path: [\"a\", \"b\", \"A\"])}))\n        result = runner.invoke(COMMAND, [\"--dir\", str(tmp_path), \"--sort\", \"reverse\"])\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: ls [OPTIONS]\nE         Try 'ls --help' for help.\nE         \nE         Error: No such option '--sort'.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-ls-sort\\tests\\test_feature.py:22: AssertionError\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-siv_w4mu\\baseline_feature.xml -\n=========================== short test summary info ===========================\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-ls-sort\\tests\\test_feature.py::test_sort_name_with_case_ties\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-ls-sort\\tests\\test_feature.py::test_sort_reverse\n2 failed in 0.25s"
+      },
+      "baseline_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-siv_w4mu\\baseline_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-ls-sort\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.53s"
+      },
+      "baseline_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-siv_w4mu\\baseline_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.40s"
+      },
+      "solution_feature": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-siv_w4mu\\solution_feature.xml -\n2 passed in 0.11s"
+      },
+      "solution_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-siv_w4mu\\solution_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-ls-sort\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.49s"
+      },
+      "solution_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-siv_w4mu\\solution_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.57s"
+      }
+    },
+    "baseline_reward": null,
+    "solution_reward": null
+  },
+  {
+    "task": "task-completion-show-env-redact",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "checks": {
+      "baseline_feature": {
+        "status": "PASS",
+        "expected_outcome": "feature absent",
+        "expected_outcome_observed": true,
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n_______________________ test_redacts_an_available_value _______________________\n\n    def test_redacts_an_available_value():\n        result = runner.invoke(COMMAND, [\"--redact\", \"TASK_SAMPLE\"], env={\"TASK_SAMPLE\": \"example data\"})\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: show-env [OPTIONS] ENVVAR\nE         Try 'show-env --help' for help.\nE         \nE         Error: No such option '--redact'.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-show-env-redact\\tests\\test_feature.py:14: AssertionError\n_________________________ test_redacts_an_unset_value _________________________\n\n    def test_redacts_an_unset_value():\n        result = runner.invoke(COMMAND, [\"--redact\", \"TASK_SAMPLE\"], env={\"TASK_SAMPLE\": None})\n>       assert result.exit_code == 0, result.output\nE       AssertionError: Usage: show-env [OPTIONS] ENVVAR\nE         Try 'show-env --help' for help.\nE         \nE         Error: No such option '--redact'.\nE         \nE       assert 2 == 0\nE        +  where 2 = <Result SystemExit(2)>.exit_code\n\nN:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-show-env-redact\\tests\\test_feature.py:20: AssertionError\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-52vceoou\\baseline_feature.xml -\n=========================== short test summary info ===========================\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-show-env-redact\\tests\\test_feature.py::test_redacts_an_available_value\nFAILED N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-show-env-redact\\tests\\test_feature.py::test_redacts_an_unset_value\n2 failed in 0.20s"
+      },
+      "baseline_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-52vceoou\\baseline_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-show-env-redact\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.51s"
+      },
+      "baseline_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-52vceoou\\baseline_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.19s"
+      },
+      "solution_feature": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "..                                                                       [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-52vceoou\\solution_feature.xml -\n2 passed in 0.11s"
+      },
+      "solution_regression": {
+        "status": "FAIL",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": false,
+        "exit_code": 2,
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "log": "=================================== ERRORS ====================================\n________________________ ERROR collecting test session ________________________\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:341: in from_call\n    result: TResult | None = func()\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\runner.py:389: in collect\n    return list(collector.collect())\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\main.py:523: in collect\n    for direntry in scandir(self.path):\n..\\..\\..\\Programs\\Python\\Python312\\Lib\\site-packages\\_pytest\\pathlib.py:950: in scandir\n    with os.scandir(path) as s:\nE   PermissionError: [WinError 5] Access is denied: 'C:\\\\Documents and Settings'\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-52vceoou\\solution_regression.xml -\n=========================== short test summary info ===========================\nERROR N:\\hackathons\\output\\submission\\.generation-kuqiql9s\\task-completion-show-env-redact\\tests::::Documents and Settings\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.55s"
+      },
+      "solution_upstream": {
+        "status": "PASS",
+        "expected_outcome": "tests pass",
+        "expected_outcome_observed": true,
+        "exit_code": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 109,
+        "log": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n- generated xml file: C:\\Users\\navad\\AppData\\Local\\Temp\\click-task-52vceoou\\solution_upstream.xml -\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.03s"
+      }
+    },
+    "baseline_reward": null,
+    "solution_reward": null
+  }
+]

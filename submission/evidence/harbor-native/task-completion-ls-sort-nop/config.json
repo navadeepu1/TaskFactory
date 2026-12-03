@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-completion-ls-sort"
+    },
+    "trial_name": "task-completion-ls-sort-nop",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-native",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "import_path": "harbor_native:NativeTrialEnvironment",
+        "cpu_enforcement_policy": "ignore",
+        "memory_enforcement_policy": "ignore",
+        "kwargs": {
+            "repo_source": "N:\\hackathons\\.cache\\click-history"
+        }
+    }
+}

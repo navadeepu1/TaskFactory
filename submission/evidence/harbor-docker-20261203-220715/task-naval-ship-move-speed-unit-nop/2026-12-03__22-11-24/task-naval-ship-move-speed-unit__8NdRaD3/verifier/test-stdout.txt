@@ -1,0 +1,41 @@
+.                                                                        [100%]
+------------ generated xml file: /tmp/click-grading-6f_qaiyn/0.xml -------------
+1 passed in 0.06s
+..                                                                       [100%]
+------------ generated xml file: /tmp/click-grading-6f_qaiyn/1.xml -------------
+2 passed in 0.24s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________________ test_speed_conversion _____________________________
+
+    def test_speed_conversion():
+        result = runner.invoke(COMMAND, ["--speed", "37", "--speed-unit", "km/h", "Ada", "1", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: move [OPTIONS] SHIP X Y
+E         Try 'move --help' for help.
+E         
+E         Error: No such option '--speed-unit'. Did you mean '--speed'?
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:14: AssertionError
+______________________ test_default_speed_in_metric_mode _______________________
+
+    def test_default_speed_in_metric_mode():
+        result = runner.invoke(COMMAND, ["--speed-unit", "km/h", "Ada", "1", "2"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: move [OPTIONS] SHIP X Y
+E         Try 'move --help' for help.
+E         
+E         Error: No such option '--speed-unit'. Did you mean '--speed'?
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:20: AssertionError
+------------ generated xml file: /tmp/click-grading-6f_qaiyn/2.xml -------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_speed_conversion - AssertionError: Usag...
+FAILED ../tests/test_feature.py::test_default_speed_in_metric_mode - Assertio...
+2 failed in 0.08s

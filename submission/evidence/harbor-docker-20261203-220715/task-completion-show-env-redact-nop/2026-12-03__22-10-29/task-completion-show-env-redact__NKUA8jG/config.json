@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-completion-show-env-redact"
+    },
+    "trial_name": "task-completion-show-env-redact__NKUA8jG",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-completion-show-env-redact-nop\\2026-12-03__22-10-29",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d8d13aaa-1092-4d39-9cae-bccb03609e14"
+}

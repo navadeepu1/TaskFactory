@@ -1,0 +1,31 @@
+schema_version = "1.4"
+source = {{ source_url | toml_string }}
+
+[task]
+name = {{ (namespace ~ '/' ~ feature.slug) | toml_string }}
+version = "1.0.0"
+description = {{ feature.description | toml_string }}
+authors = [{ name = {{ author | toml_string }} }]
+
+[metadata]
+repository = "pallets/click"
+baseline_commit = "{{ commit }}"
+{% if submission %}
+base_commit = "{{ commit }}"
+license = "BSD-3-Clause"
+package_mode = "container"
+{% endif %}
+baseline_release = {{ release | toml_string }}
+feature_id = "{{ feature.id }}"
+difficulty = {{ feature.difficulty | toml_string }}
+category = {{ feature.feature_type | toml_string }}
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+{% if submission %}
+workdir = "/workspace"
+{% endif %}
+cpus = 1
+memory_mb = 2048

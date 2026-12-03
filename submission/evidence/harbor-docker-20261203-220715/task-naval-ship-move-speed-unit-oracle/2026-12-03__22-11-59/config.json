@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-naval-ship-move-speed-unit-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "N:\\hackathons\\submission\\tasks\\task-naval-ship-move-speed-unit"
+        }
+    ]
+}

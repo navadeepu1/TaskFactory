@@ -1,0 +1,17 @@
+--- a/examples/naval/naval.py
++++ b/examples/naval/naval.py
+@@ -19,9 +19,12 @@
+ 
+ @ship.command("new")
+ @click.argument("name")
+-def ship_new(name):
++@click.option("--repeat", type=click.IntRange(1, 5), default=1, help="Number of times to print the message.")
++def ship_new(name, repeat):
+     """Creates a new ship."""
+-    click.echo(f"Created ship {name}")
++    message = f"Created ship {name}"
++    for _ in range(repeat):
++        click.echo(message)
+ 
+ 
+ @ship.command("move")

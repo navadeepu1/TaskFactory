@@ -1,0 +1,38 @@
+.                                                                        [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-vzmft3c1\0.xml -
+1 passed in 0.26s
+..                                                                       [100%]
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-vzmft3c1\1.xml -
+2 passed in 0.38s
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______________________________ test_new_option _______________________________
+
+    def test_new_option():
+        result = invoke("--output-format", "json")
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: push [OPTIONS]
+E         Try 'push --help' for help.
+E         
+E         Error: No such option '--output-format'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+..\tests\test_feature.py:23: AssertionError
+__________________________ test_option_is_documented __________________________
+
+    def test_option_is_documented():
+>       assert '--output-format' in CliRunner().invoke(COMMAND, ['--help']).stdout
+E       AssertionError: assert '--output-format' in 'Usage: push [OPTIONS]\n\n  Pushes changes.\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: push [OPTIONS]\n\n  Pushes changes.\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.stdout
+E        +    where <Result okay> = invoke(COMMAND, ['--help'])
+E        +      where invoke = <click.testing.CliRunner object at 0x00000287D64E2E70>.invoke
+E        +        where <click.testing.CliRunner object at 0x00000287D64E2E70> = CliRunner()
+
+..\tests\test_feature.py:32: AssertionError
+- generated xml file: C:\Users\navad\AppData\Local\Temp\click-grading-vzmft3c1\2.xml -
+=========================== short test summary info ===========================
+FAILED ..\tests\test_feature.py::test_new_option - AssertionError: Usage: pus...
+FAILED ..\tests\test_feature.py::test_option_is_documented - AssertionError: ...
+2 failed in 0.21s

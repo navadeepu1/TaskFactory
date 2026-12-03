@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-completion-ls-sort"
+    },
+    "trial_name": "task-completion-ls-sort__PR5Bkqh",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-completion-ls-sort-nop\\2026-12-03__22-09-48",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6d83c41c-0fb8-4a54-b82f-95153e19cade"
+}

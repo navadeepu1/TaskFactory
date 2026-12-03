@@ -1,0 +1,120 @@
+{
+    "id": "bf23fde1-f560-4476-aafa-4c941e02b31f",
+    "task_name": "coding-task-factory/naval-ship-move-speed-unit",
+    "trial_name": "task-naval-ship-move-speed-unit__WbagRuz",
+    "trial_uri": "file:///N:/hackathons/submission/evidence/harbor-docker-20261203-220715/task-naval-ship-move-speed-unit-oracle/2026-12-03__22-11-59/task-naval-ship-move-speed-unit__WbagRuz",
+    "task_id": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-naval-ship-move-speed-unit"
+    },
+    "source": null,
+    "task_checksum": "b518249c00b867778b88b1a0c1d07723408fd795d488e2de3bae9c6b1657dedc",
+    "config": {
+        "task": {
+            "path": "N:\\hackathons\\submission\\tasks\\task-naval-ship-move-speed-unit",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task-naval-ship-move-speed-unit__WbagRuz",
+        "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-naval-ship-move-speed-unit-oracle\\2026-12-03__22-11-59",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a102a84b-d98d-497c-8a25-dd458e4ca74b",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-03T16:42:00.108196Z",
+    "finished_at": "2026-12-03T16:42:17.118405Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T16:42:00.207089Z",
+        "finished_at": "2026-12-03T16:42:08.288431Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T16:42:08.288431Z",
+        "finished_at": "2026-12-03T16:42:08.288431Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T16:42:08.288431Z",
+        "finished_at": "2026-12-03T16:42:09.609349Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T16:42:10.759430Z",
+        "finished_at": "2026-12-03T16:42:13.420819Z"
+    },
+    "step_results": null
+}

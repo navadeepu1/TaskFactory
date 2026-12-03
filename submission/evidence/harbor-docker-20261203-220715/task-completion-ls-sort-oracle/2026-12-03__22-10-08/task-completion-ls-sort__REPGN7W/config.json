@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "N:\\hackathons\\submission\\tasks\\task-completion-ls-sort"
+    },
+    "trial_name": "task-completion-ls-sort__REPGN7W",
+    "trials_dir": "N:\\hackathons\\submission\\evidence\\harbor-docker-20261203-220715\\task-completion-ls-sort-oracle\\2026-12-03__22-10-08",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "788314f8-c32d-4c82-a294-34ff49a399f8"
+}
