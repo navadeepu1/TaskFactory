@@ -1,0 +1,36 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1678,6 +1678,7 @@
+         subcommand is not given.
+     :param no_args_is_help: If no arguments are given, show the group's help and
+         exit. Defaults to the opposite of ``invoke_without_command``.
++    :param commands_section_title: Optional custom heading for subcommands in help.
+     :param subcommand_metavar: How to represent the subcommand argument in help.
+         The default will represent whether ``chain`` is set or not.
+     :param chain: Allow passing more than one subcommand argument. After parsing
+@@ -1738,6 +1739,8 @@
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        *,
++        commands_section_title: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1770,6 +1773,7 @@
+                 subcommand_metavar = "COMMAND [ARGS]..."
+ 
+         self.subcommand_metavar = subcommand_metavar
++        self.commands_section_title = commands_section_title
+         self.chain = chain
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+@@ -2000,7 +2004,7 @@
+                 rows.append((subcommand, help))
+ 
+             if rows:
+-                with formatter.section(_("Commands")):
++                with formatter.section(self.commands_section_title or _("Commands")):
+                     formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:

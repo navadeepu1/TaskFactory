@@ -1,0 +1,182 @@
+[
+  {
+    "task": "task-add-version-flag",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-add-version-flag",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-echo-json",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-group-help-heading",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-option-envvar-separator",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-path-expand-user",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-repo-status-command",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-aliases-pull-output-format",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-aliases-push-output-format",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-naval-ship-new-repeat",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-aliases-push-output-format",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-completion-ls-sort",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-completion-show-env-redact",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-naval-ship-move-speed-unit",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  },
+  {
+    "task": "task-naval-ship-new-repeat",
+    "passed": false,
+    "runtime": {
+      "python": "3.12.10",
+      "platform": "win32"
+    },
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "schema_version": "1.4",
+    "harbor_version": "0.25.0",
+    "error": "fatal: Needed a single revision"
+  }
+]

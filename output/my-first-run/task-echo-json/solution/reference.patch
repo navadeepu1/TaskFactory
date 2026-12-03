@@ -1,0 +1,38 @@
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -332,6 +332,25 @@
+ 
+     file.write(out)  # type: ignore
+     file.flush()
++
++
++def echo_json(
++    value: t.Any,
++    *,
++    file: t.IO[str] | None = None,
++    err: bool = False,
++    indent: int | str | None = None,
++    sort_keys: bool = False,
++) -> None:
++    """Write one JSON document followed by a newline using Click's streams.
++
++    Unicode characters are preserved. An explicit file takes precedence
++    over stderr. The value must be serializable by :func:`json.dumps`.
++    """
++    import json
++
++    text = json.dumps(value, ensure_ascii=False, indent=indent, sort_keys=sort_keys)
++    echo(text, file=file, err=err)
+ 
+ 
+ def _get_binary_stream(name: t.Literal["stdin", "stdout", "stderr"]) -> t.BinaryIO:
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -68,6 +68,7 @@
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++from .utils import echo_json as echo_json
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file

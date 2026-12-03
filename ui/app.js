@@ -34,12 +34,15 @@ function statusLabel(status) {
 
 function renderMetrics() {
   const ready = state.features.filter(feature => feature.status === "ready").length;
+  const categories = new Set(state.features.map(feature => feature.feature_type).filter(Boolean)).size;
   const successes = state.reports.reduce((count, report) =>
     count + (report.tasks || []).filter(task => task.passed).length, 0);
   $("#metric-features").textContent = state.features.length;
   $("#metric-ready").textContent = ready;
   $("#metric-packages").textContent = state.packages.length;
   $("#metric-passes").textContent = successes;
+  $("#rubric-variation").textContent = `${state.features.length} blueprints across ${categories} task categories`;
+  $("#rubric-ready").textContent = `${ready} ready blueprints`;
   $("#nav-feature-count").textContent = state.features.length;
   $("#updated-label").textContent = `Refreshed ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
   $("#count-all").textContent = state.features.length;

@@ -1,0 +1,30 @@
+--- a/examples/repo/repo.py
++++ b/examples/repo/repo.py
+@@ -1,3 +1,4 @@
++import json
+ import os
+ import posixpath
+ import sys
+@@ -55,6 +56,22 @@
+     ctx.obj.verbose = verbose
+     for key, value in config:
+         ctx.obj.set_config(key, value)
++
++
++@cli.command()
++@click.option(
++    "--format", "output_format", type=click.Choice(["text", "json"]),
++    default="text", help="Output format.",
++)
++@pass_repo
++def status(repo, output_format):
++    """Shows the active repository home and configuration."""
++    if output_format == "json":
++        click.echo(json.dumps({"home": repo.home, "config": repo.config}))
++    else:
++        click.echo(f"Repository: {repo.home}")
++        for key, value in sorted(repo.config.items()):
++            click.echo(f"{key}={value}")
+ 
+ 
+ @cli.command()

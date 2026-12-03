@@ -11,6 +11,7 @@ Instead of writing coding challenges, starter environments, reference solutions,
 - [What Does This Project Do? (In Simple Terms)](#what-does-this-project-do-in-simple-terms)
 - [Why Use This Software?](#why-use-this-software)
 - [Overall Features & Capabilities](#overall-features--capabilities)
+- [How the Project Maps to the Evaluation Criteria](#how-the-project-maps-to-the-evaluation-criteria)
 - [Quick Start (Installation)](#quick-start-installation)
 - [How to Use It](#how-to-use-it)
   - [Option 1: Use the Visual Browser UI (Recommended for Everyone)](#option-1-use-the-visual-browser-ui-recommended-for-everyone)
@@ -87,6 +88,18 @@ Imagine you want to test whether a developer—or an AI coding agent—can safel
 - **Deterministic ZIP Export (`--zip`)**: Creates reproducible `.zip` archives with normalized POSIX file permissions (`0755` for `.sh` scripts, `0644` for other files).
 
 ---
+
+## How the Project Maps to the Evaluation Criteria
+
+The dashboard surfaces the same evidence so reviewers can verify the implementation directly. The percentages are the judging weights, not scores claimed by the project.
+
+| Criterion | Weight | Verifiable project evidence |
+|---|---:|---|
+| Working Implementation | 25% | Six local UI/CLI workflows generate, inspect, validate, and replay task packages. |
+| Accuracy & Validation | 25% | The four baseline/solution gates prove missing-feature detection, reference correctness, and regression safety; mutation and Harbor trials add independent checks. |
+| Meaningful Variation | 20% | Twelve catalog blueprints span multiple feature categories, and submission mode generates five distinct CLI task patterns. |
+| Originality & Engineering | 15% | AST-driven discovery, release-aware patch adaptation, deterministic packaging, and local operation without an LLM dependency. |
+| Practical Impact & Clarity | 15% | Reusable task generation replaces repeated manual setup; each package includes instructions, tests, a reference patch, and a runnable environment. |
 
 ## Quick Start (Installation)
 

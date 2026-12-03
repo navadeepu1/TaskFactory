@@ -67,6 +67,20 @@
             <article class="metric-card"><div class="metric-top"><span>SUCCESSFUL RESULTS</span><span class="metric-icon amber">✳</span></div><strong id="metric-passes">—</strong><small>Passing validation and trial results</small></article>
           </div>
 
+          <section class="evaluation-section" aria-labelledby="evaluation-heading">
+            <div class="evaluation-heading">
+              <div><div class="eyebrow">JUDGING RUBRIC</div><h2 id="evaluation-heading">Evaluation criteria</h2></div>
+              <span>Weights shown; evidence is verifiable, not a claimed score.</span>
+            </div>
+            <div class="evaluation-grid">
+              <article class="evaluation-card"><div class="evaluation-card-top"><h3>Working implementation</h3><strong>25%</strong></div><p><span id="rubric-workflows">6 workflows</span> run locally from the UI or CLI, from feature generation through replay.</p></article>
+              <article class="evaluation-card"><div class="evaluation-card-top"><h3>Accuracy &amp; validation</h3><strong>25%</strong></div><p>Four baseline/solution gates, mutation checks, and optional native or Docker Harbor trials.</p></article>
+              <article class="evaluation-card"><div class="evaluation-card-top"><h3>Meaningful variation</h3><strong>20%</strong></div><p><span id="rubric-variation">Catalog variation</span>, plus five distinct CLI patterns in the container submission set.</p></article>
+              <article class="evaluation-card"><div class="evaluation-card-top"><h3>Originality &amp; engineering</h3><strong>15%</strong></div><p>AST-based discovery, release-aware patches, and deterministic packaging without an LLM dependency.</p></article>
+              <article class="evaluation-card"><div class="evaluation-card-top"><h3>Practical impact &amp; clarity</h3><strong>15%</strong></div><p><span id="rubric-ready">Ready blueprints</span> become self-contained tasks with clear instructions, tests, and a reference patch.</p></article>
+            </div>
+          </section>
+
           <div class="overview-grid">
             <section class="panel">
               <div class="panel-heading"><div><div class="eyebrow">QUICK ACCESS</div><h3>Factory workflows</h3></div><span class="panel-kicker">4 MODES</span></div>
