@@ -26,7 +26,17 @@ def clone_repo_at_commit(repo_url: str, commit_hash: str, target_dir: Path) -> P
     if repo_url == REPO_URL and commit_hash in {BASELINE, RELEASE}:
         options.extend(["--depth", "1", "--branch", RELEASE])
     run_git(["clone", *options, "--", repo_url, str(target_dir.resolve())])
-    revision = run_git(["rev-parse", "--verify", "--end-of-options", f"{commit_hash}^{{commit}}"], target_dir)
+    try:
+        revision = run_git(
+            ["rev-parse", "--verify", "--end-of-options", f"{commit_hash}^{{commit}}"],
+            target_dir,
+        )
+    except ValueError as error:
+        raise ValueError(
+            f"Repository source {repo_url!r} does not contain requested commit {commit_hash!r}. "
+            f"This task factory supports {REPO_NAME} only; use {REPO_URL} or a local Click clone "
+            "that contains this commit."
+        ) from error
     if commit_hash in {BASELINE, RELEASE} and revision != BASELINE:
         raise ValueError(f"Click {RELEASE} must resolve to {BASELINE}, found {revision}")
     run_git(["-c", "core.autocrlf=false", "checkout", "--detach", revision], target_dir)

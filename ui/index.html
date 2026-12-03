@@ -128,7 +128,7 @@
                 <div class="panel-heading"><div><div class="eyebrow">02 / BASELINE</div><h3>Source and output</h3></div></div>
                 <div class="form-grid">
                   <label class="field-label">CLICK REVISION<input class="text-input" id="commit" value="cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"></label>
-                  <label class="field-label">REPOSITORY SOURCE<input class="text-input" id="repo-source" value="https://github.com/pallets/click.git"></label>
+                  <label class="field-label">CLICK REPOSITORY SOURCE<input class="text-input" id="repo-source" value="https://github.com/pallets/click.git"><span>Click-only: use pallets/click or a local clone containing the selected commit.</span></label>
                   <label class="field-label">OUTPUT FOLDER<input class="text-input" id="output-folder" value="output/ui-runs"></label>
                   <label class="field-label">TASK AUTHOR<input class="text-input" id="author" value="Hackathon Team"></label>
                   <label class="field-label full-width">TASK NAMESPACE<input class="text-input" id="namespace" value="coding-task-factory"></label>
@@ -159,7 +159,7 @@
               <div class="panel-heading"><div><div class="eyebrow">AVAILABLE PACKAGES</div><h3>Select packages to check</h3></div><button class="text-button" id="select-all-packages">Select all</button></div>
               <div class="package-list" id="package-list"></div>
               <div class="validation-controls">
-                <label class="field-label">REPOSITORY SOURCE<input class="text-input" id="validate-repo-source" value="https://github.com/pallets/click.git"></label>
+                <label class="field-label">CLICK REPOSITORY SOURCE<input class="text-input" id="validate-repo-source" value="https://github.com/pallets/click.git"><span>Selected task packages are Click-specific and pin their own baseline commits.</span></label>
                 <label class="field-label">REPORT PATH<input class="text-input" id="report-path" placeholder="output/ui-runs/validation-report.json"></label>
                 <label class="check-option inline-option"><input id="validate-upstream" type="checkbox"><span class="custom-check"></span><span><strong>Include Click upstream suite</strong></span></label>
                 <button class="button button-primary" id="start-validation">Run validation <span>→</span></button>

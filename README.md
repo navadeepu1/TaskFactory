@@ -116,7 +116,7 @@ This installs:
 python -m pip install -r requirements-harbor.txt
 ```
 
-> **Tip for offline or repeated runs:** The first run clones `pallets/click` from GitHub. If you already have a local Click repository clone, pass `--repo-source /path/to/local/click` (or enter it in the Web UI's **Repository Source** field) to avoid re-downloading from GitHub.
+> **Tip for offline or repeated runs:** This factory is Click-only. The repository source must be `pallets/click` or a local Click clone containing the selected task's pinned commit. The first run clones Click from GitHub; if you already have a compatible local clone, pass `--repo-source /path/to/local/click` (or enter it in the Web UI's **Click Repository Source** field) to avoid re-downloading. An unrelated repository will not contain the task baseline and is rejected with an actionable error.
 
 ---
 
